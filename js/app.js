@@ -151,13 +151,16 @@ async function render() {
     const gleicheSeite = main.dataset.seite === location.hash;
     const inhalt = await modul.default(ctx, rest.map(decodeURIComponent), seite.id);
     if (nr !== renderNr) return;
+    // Anker: die Karte, in der zuletzt getippt wurde, soll nach dem Neuzeichnen an derselben Stelle stehen –
+    // auch wenn darüber Karten dazukommen oder wachsen (z. B. erstes „Da“ im Training).
+    const anker = gleicheSeite ? ankerMerken(main) : null;
     main.innerHTML = '';
     const band = berichteBand(seite.id);
     if (band) main.appendChild(band);
     main.appendChild(inhalt);
     main.dataset.seite = location.hash;
     document.title = `${seite.text || 'Dashboard'} · SVG Erl`;
-    if (gleicheSeite) window.scrollTo(0, scrollY); else window.scrollTo(0, 0);
+    if (gleicheSeite) { window.scrollTo(0, scrollY); ankerHalten(anker); } else window.scrollTo(0, 0);
   } catch (e) {
     console.error(e);
     main.innerHTML = '';
@@ -167,6 +170,29 @@ async function render() {
 
 // ---------------------------------------------------------------- Banner „Spielberichte fehlen“ (oben auf jeder Seite)
 const OHNE_BERICHTE_BAND = ['berichte', 'import', 'beitreten', 'steckbrief', 'spielplan'];
+// ---------------------------------------------------------------- Scroll-Anker beim Neuzeichnen
+let zuletztBeruehrt = null;
+document.addEventListener('pointerdown', (e) => { zuletztBeruehrt = e.target; }, true);
+document.addEventListener('keydown', (e) => { zuletztBeruehrt = e.target; }, true);
+const karteKennung = (k) => (k.id ? { id: k.id } : { titel: k.querySelector(':scope > header h2')?.textContent || null });
+/** Karte, in der zuletzt getippt wurde (falls sichtbar), mit ihrem Abstand zum oberen Bildschirmrand. */
+function ankerMerken(main) {
+  const el = zuletztBeruehrt;
+  const k = el && main.contains(el) ? el.closest('.karte') : null;
+  if (!k) return null;
+  const r = k.getBoundingClientRect();
+  if (r.bottom < 0 || r.top > window.innerHeight) return null;
+  const kennung = karteKennung(k);
+  return kennung.id || kennung.titel ? { ...kennung, top: r.top } : null;
+}
+function ankerHalten(a) {
+  if (!a) return;
+  const k = [...document.querySelectorAll('#inhalt .karte')].find((x) => (a.id ? x.id === a.id : karteKennung(x).titel === a.titel));
+  if (!k) return;
+  const verschub = k.getBoundingClientRect().top - a.top;
+  if (Math.abs(verschub) > 1) window.scrollBy(0, verschub);
+}
+
 const BAND_LS = 'svgerl.berichteBand.v1'; // nur dieses Gerät: welche fehlenden Berichte mit „Später“ weggeklickt wurden
 const LESEZEICHEN_LS = 'svgerl.lesezeichen.v1'; // nur dieses Gerät: hier kam schon ein Bericht per Lesezeichen an
 const alsApp = () => { try { return matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; } catch { return false; } };

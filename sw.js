@@ -1,6 +1,6 @@
 // Offline-Fähigkeit: immer zuerst das Netz fragen (damit Updates sofort da sind),
 // bei fehlender Verbindung die zuletzt gespeicherte Version zeigen.
-const CACHE = 'svgerl-2026-12-18-211212';
+const CACHE = 'svgerl-2026-12-18-215835';
 const GRUNDGERUEST = [
   './', 'index.html', 'css/app.css', 'manifest.webmanifest', 'icons/favicon-64.png', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/vereinslogo.png',
   'js/app.js', 'js/ui.js', 'js/daten.js', 'js/speicher.js', 'js/github.js', 'js/analyse.js', 'js/auswertung.js', 'js/auswertung-ui.js', 'js/ticker.js', 'js/scorer.js', 'js/charts.js', 'js/filter.js',
