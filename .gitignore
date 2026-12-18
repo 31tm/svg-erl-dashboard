@@ -1,0 +1,4 @@
+# Private Sicherung der Eingaben und Spielberichte (nur lokal, nie veröffentlichen)
+sicherung/
+data/data.json.tmp
+abruf/__pycache__/

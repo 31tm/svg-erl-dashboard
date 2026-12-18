@@ -1,0 +1,16 @@
+{
+  "_hinweis": "Einstellungen fuer den automatischen Abruf. Bei Saisonwechsel nur 'saison' aendern (z. B. 2027-28).",
+  "verein": "SvgInnPackErl",
+  "saison": "2026-27",
+  "mannschaft": "KM",
+  "anzeigeName": "SVG Erl",
+  "vergleichSaisons": 3,
+  "kurznamen": {
+    "SVG Zimmerei Schwaighofer Erl": "Erl",
+    "SV Steinbacher Kirchdorf": "Kirchdorf",
+    "SV Schlitters - Bruck - Strass": "Schlitters",
+    "SPG Brixlegg/Rattenberg": "Brixlegg",
+    "SPG Brixlegg / Rattenberg": "Brixlegg"
+  },
+  "userAgent": "SVG-Erl-Trainerdashboard/1.0 (privater Abruf fuer den Trainer der KM; hoechstens stuendlich)"
+}
